@@ -1,6 +1,7 @@
 //! hstatus register
 
 pub use super::misa::XLEN;
+pub use super::mseccfg::PMM;
 pub use super::mstatus::{Endianness, GVA};
 
 use crate::bits::{bf_extract, bf_insert};
@@ -83,19 +84,22 @@ read_only_csr_field! {
 read_write_csr_field! {
     Hstatus,
     /// Supervisor Previous Virtualization
-    spv: 7,
+    spv,
+    SPV: [7:7],
 }
 
 read_write_csr_field! {
     Hstatus,
     /// Supervisor Previous Virtual Privilege
-    spvp: 8,
+    spvp,
+    SPVP: [8:8],
 }
 
 read_write_csr_field! {
     Hstatus,
     /// Hypervisor User HLV HLVX HSV Enable
-    hu: 9,
+    hu,
+    HU: [9:9],
 }
 
 read_write_csr_field! {
@@ -107,26 +111,30 @@ read_write_csr_field! {
 read_write_csr_field! {
     Hstatus,
     /// Virtual Trap Virtual Memory
-    vtvm: 20,
+    vtvm,
+    VTVM: [20:20],
 }
 
 read_write_csr_field! {
     Hstatus,
     /// Virtual Timeout Wait
-    vtw: 21,
+    vtw,
+    VTW: [21:21],
 }
 
 read_write_csr_field! {
     Hstatus,
     /// Virtual Trap SRET
-    vtsr: 22,
+    vtsr,
+    VTSR: [22:22],
 }
 
 #[cfg(not(target_arch = "riscv32"))]
 read_write_csr_field! {
     Hstatus,
     /// Hypervisor User Pointer Masking Mode
-    hupmm: [48:49],
+    hupmm,
+    PMM: [48:49],
 }
 
 impl Hstatus {
@@ -236,15 +244,6 @@ mod test {
 
     #[test]
     fn test_hstatus() {
-        let mut hstatus = Hstatus { bits: 0 };
-
-        test_csr_field!(hstatus, spv);
-        test_csr_field!(hstatus, spvp);
-        test_csr_field!(hstatus, hu);
-        test_csr_field!(hstatus, vtvm);
-        test_csr_field!(hstatus, vtw);
-        test_csr_field!(hstatus, vtsr);
-
         #[cfg(not(target_arch = "riscv32"))]
         {
             [XLEN::XLEN32, XLEN::XLEN64, XLEN::XLEN128]

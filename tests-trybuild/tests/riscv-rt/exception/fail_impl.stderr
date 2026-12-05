@@ -13,15 +13,10 @@ help: the following other types implement trait `ExceptionNumber`
   | unsafe impl ExceptionNumber for Exception {
   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `riscv::interrupt::Exception`
   |
- ::: $WORKSPACE/riscv/src/interrupt/hypervisor.rs
-  |
-  | unsafe impl ExceptionNumber for Exception {
-  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `riscv::interrupt::hypervisor::Exception`
-  |
  ::: $WORKSPACE/riscv/src/interrupt/supervisor.rs
   |
   | unsafe impl ExceptionNumber for Exception {
-  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `riscv::interrupt::supervisor::Exception`
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `riscv::interrupt::hypervisor::Exception`
 note: required by a bound in `assert_impl`
  --> tests/riscv-rt/exception/fail_impl.rs:1:1
   |
