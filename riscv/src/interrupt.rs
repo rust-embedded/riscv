@@ -7,6 +7,7 @@ use crate::result::Result;
 // re-export useful riscv-types traits
 pub use crate::{CoreInterruptNumber, ExceptionNumber, InterruptNumber};
 
+#[cfg(all(feature = "hs-mode", not(feature = "s-mode")))]
 pub mod hypervisor;
 pub mod machine;
 pub mod supervisor;
