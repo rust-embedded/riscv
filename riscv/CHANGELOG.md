@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Add `R`/`W`/`X`/`PERMISSION`/`A`/`L` byte-layout constants to `Pmp` for the
   `pmpXcfg` configuration byte.
 - `read_write_csr!` now accepts an optional `sentinel` value, like `read_only_csr!`.
+- Add `mstatus::clear_fs()` to set the floating-point extension state to `Off`
+  with a single CSR bit-clear operation.
 
 ### Changed
 
