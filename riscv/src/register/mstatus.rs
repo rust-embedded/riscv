@@ -463,6 +463,10 @@ pub unsafe fn set_mpp(mpp: MPP) {
     _write(value);
 }
 
+clear_csr!(
+    /// Set the floating-point extension state to [`FS::Off`] in one CSR operation.
+    , clear_fs, Mstatus::FS_MASK);
+
 /// Floating-point extension state
 #[inline]
 pub unsafe fn set_fs(fs: FS) {
