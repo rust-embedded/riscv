@@ -176,6 +176,13 @@ _abs_start:
 // INITIALIZE FLOATING POINT UNIT
 #[cfg(all(any(riscvf, riscvd), not(feature = "no-fpu-init")))]
 {
+    #[cfg(feature = "misa-fpu-init")]
+    {
+        "csrr t0, misa
+        andi t2, t0, 0x28 // misa[5] and misa[3] are the F and D extensions, respectively
+        beqz t2, 5f       // branch forward if neither F nor D extensions are enabled
+        ",
+    }
     "
     li t0, 0x4000 // bit 14 is FS most significant bit
     li t2, 0x2000 // bit 13 is FS least significant bit
@@ -188,6 +195,9 @@ _abs_start:
     csrrs x0, mstatus, t2",
     "fscsr x0",
 }
+
+"
+5:", // FLOATING POINT UNIT initialized
 
 #[cfg(any(feature = "pre-init", not(feature = "single-hart")))]
 // If startup functions are expected, restore a0-a2 from s0-s2
