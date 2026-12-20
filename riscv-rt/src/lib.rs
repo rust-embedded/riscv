@@ -672,6 +672,12 @@
 //!
 //! Implements `defmt::Format` on certain types.
 //!
+//! ## `no-fpu-init`
+//!
+//! If `no-fpu-init` is enabled, the floating point unit will not be
+//! initialized.  By default, the floating point unit is initialized if either
+//! the `riscvf` or `riscvd` features are enabled.
+//!
 //! [attr-entry]: attr.entry.html
 //! [attr-exception]: attr.exception.html
 //! [attr-external-interrupt]: attr.external_interrupt.html

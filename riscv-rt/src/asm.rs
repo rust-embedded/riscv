@@ -174,7 +174,7 @@ _abs_start:
 4:", // RAM initialized
 
 // INITIALIZE FLOATING POINT UNIT
-#[cfg(any(riscvf, riscvd))]
+#[cfg(all(any(riscvf, riscvd), not(feature = "no-fpu-init")))]
 {
     "
     li t0, 0x4000 // bit 14 is FS most significant bit

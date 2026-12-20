@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   interrupt setup in multi-hart targets.
 - Use macros from `riscv-macros` instead of `riscv-rt-macros`
 - Updated minimum defmt to `1.1.1`, which fixes an FCW
+- New `no-fpu-init` feature to disable FPU initialization
 
 ### Removed
 
