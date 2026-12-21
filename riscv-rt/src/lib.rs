@@ -676,7 +676,7 @@
 //!
 //! If `no-fpu-init` is enabled, the floating point unit will not be
 //! initialized.  By default, the floating point unit is initialized if either
-//! the `riscvf` or `riscvd` features are enabled.
+//! the `riscvd` or `riscvf` features are enabled.
 //!
 //! ## `misa-fpu-init`
 //!
