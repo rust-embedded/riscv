@@ -3,6 +3,6 @@
 read_only_csr! {
     /// `mimpid` register
     Mimpid: 0xF13,
-    mask: 0xffff_ffff,
+    mask: usize::MAX,
     sentinel: 0,
 }
