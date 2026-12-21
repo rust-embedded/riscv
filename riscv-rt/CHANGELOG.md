@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## v0.19.0 - Unreleased
 
+### Added
+
+- New `no-fpu-init` feature to disable FPU initialization
+- New `misa-fpu-init` feature to initialize the FPU if the `misa` register
+  indicates the presence of the RISC-V F and/or D extensions
+
 ### Removed
 
 - Removed deprecated `no-interrupts` and `no-exceptions` features.
@@ -30,9 +36,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   interrupt setup in multi-hart targets.
 - Use macros from `riscv-macros` instead of `riscv-rt-macros`
 - Updated minimum defmt to `1.1.1`, which fixes an FCW
-- New `no-fpu-init` feature to disable FPU initialization
-- New `misa-fpu-init` feature to initialize the FPU if the `misa` register
-  indicates the presence of the RISC-V F and/or D extensions
 
 ### Removed
 
