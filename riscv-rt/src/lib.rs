@@ -672,6 +672,23 @@
 //!
 //! Implements `defmt::Format` on certain types.
 //!
+//! ## `no-fpu-init`
+//!
+//! If `no-fpu-init` is enabled, the floating point unit will not be
+//! initialized.  By default, the floating point unit is initialized if either
+//! the `riscvf` or `riscvd` features are enabled.
+//!
+//! ## `misa-fpu-init`
+//!
+//! If `misa-fpu-init` is enabled, the floating point unit will be enabled if
+//! the `misa` CSR indicates that the single- and/or double-precision floating
+//! point RISC-V extensions (F and/or D, respectively) are enabled.  While the
+//! `misa` register must be readable in any implementation, an implementation
+//! may choose to return a value of 0 to indicate that the `misa` register is
+//! not implemented.  On platforms where `misa` is not implemented (i.e.
+//! returns 0), enabling this feature will effectively disable initialization
+//! of the floating point unit.
+//!
 //! [attr-entry]: attr.entry.html
 //! [attr-exception]: attr.exception.html
 //! [attr-external-interrupt]: attr.external_interrupt.html
