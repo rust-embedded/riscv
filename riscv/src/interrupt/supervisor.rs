@@ -11,13 +11,17 @@ use crate::{
 #[repr(usize)]
 pub enum Interrupt {
     SupervisorSoft = 1,
+    VirtSupervisorSoft = 2,
     SupervisorTimer = 5,
+    VirtSupervisorTimer = 6,
     SupervisorExternal = 9,
+    VirtSupervisorExternal = 10,
+    SupervisorGuestExternal = 12,
 }
 
 /// SAFETY: `Interrupt` represents the standard RISC-V interrupts
 unsafe impl InterruptNumber for Interrupt {
-    const MAX_INTERRUPT_NUMBER: usize = Self::SupervisorExternal as usize;
+    const MAX_INTERRUPT_NUMBER: usize = Self::SupervisorGuestExternal as usize;
 
     #[inline]
     fn number(self) -> usize {
@@ -28,8 +32,12 @@ unsafe impl InterruptNumber for Interrupt {
     fn from_number(value: usize) -> Result<Self> {
         match value {
             1 => Ok(Self::SupervisorSoft),
+            2 => Ok(Self::VirtSupervisorSoft),
             5 => Ok(Self::SupervisorTimer),
+            6 => Ok(Self::VirtSupervisorTimer),
             9 => Ok(Self::SupervisorExternal),
+            10 => Ok(Self::VirtSupervisorExternal),
+            12 => Ok(Self::SupervisorGuestExternal),
             _ => Err(Error::InvalidVariant(value)),
         }
     }
@@ -51,11 +59,21 @@ pub enum Exception {
     LoadFault = 5,
     StoreMisaligned = 6,
     StoreFault = 7,
+    // User or Virtual User Environment Call
     UserEnvCall = 8,
     SupervisorEnvCall = 9,
+    // Virtual Supervisor Environment Call
+    GuestSupervisorEnvCall = 10,
     InstructionPageFault = 12,
     LoadPageFault = 13,
     StorePageFault = 15,
+    // 2 stage translation fault on instruction fetch
+    InstructionGuestFault = 20,
+    // 2 stage translation fault on memory load
+    LoadGuestFault = 21,
+    VirtualInstructionGuest = 22,
+    // 2 stage translation fault on memory store or atomic op
+    StoreGuestPageFault = 23,
 }
 
 /// SAFETY: `Exception` represents the standard RISC-V exceptions
@@ -80,9 +98,14 @@ unsafe impl ExceptionNumber for Exception {
             7 => Ok(Self::StoreFault),
             8 => Ok(Self::UserEnvCall),
             9 => Ok(Self::SupervisorEnvCall),
+            10 => Ok(Self::GuestSupervisorEnvCall),
             12 => Ok(Self::InstructionPageFault),
             13 => Ok(Self::LoadPageFault),
             15 => Ok(Self::StorePageFault),
+            20 => Ok(Self::InstructionGuestFault),
+            21 => Ok(Self::LoadGuestFault),
+            22 => Ok(Self::VirtualInstructionGuest),
+            23 => Ok(Self::StoreGuestPageFault),
             _ => Err(Error::InvalidVariant(value)),
         }
     }
@@ -232,7 +255,6 @@ where
 
     r
 }
-
 #[cfg(test)]
 mod test {
     use super::*;
@@ -242,23 +264,26 @@ mod test {
     #[test]
     fn test_interrupt() {
         assert_eq!(Interrupt::from_number(1), Ok(SupervisorSoft));
-        assert_eq!(Interrupt::from_number(2), Err(Error::InvalidVariant(2)));
+        assert_eq!(Interrupt::from_number(2), Ok(VirtSupervisorSoft));
         assert_eq!(Interrupt::from_number(3), Err(Error::InvalidVariant(3)));
         assert_eq!(Interrupt::from_number(4), Err(Error::InvalidVariant(4)));
         assert_eq!(Interrupt::from_number(5), Ok(SupervisorTimer));
-        assert_eq!(Interrupt::from_number(6), Err(Error::InvalidVariant(6)));
+        assert_eq!(Interrupt::from_number(6), Ok(VirtSupervisorTimer));
         assert_eq!(Interrupt::from_number(7), Err(Error::InvalidVariant(7)));
         assert_eq!(Interrupt::from_number(8), Err(Error::InvalidVariant(8)));
         assert_eq!(Interrupt::from_number(9), Ok(SupervisorExternal));
-        assert_eq!(Interrupt::from_number(10), Err(Error::InvalidVariant(10)));
+        assert_eq!(Interrupt::from_number(10), Ok(VirtSupervisorExternal));
         assert_eq!(Interrupt::from_number(11), Err(Error::InvalidVariant(11)));
-        assert_eq!(Interrupt::from_number(12), Err(Error::InvalidVariant(12)));
+        assert_eq!(Interrupt::from_number(12), Ok(SupervisorGuestExternal));
 
         assert_eq!(SupervisorSoft.number(), 1);
         assert_eq!(SupervisorTimer.number(), 5);
         assert_eq!(SupervisorExternal.number(), 9);
 
-        assert_eq!(SupervisorExternal.number(), Interrupt::MAX_INTERRUPT_NUMBER)
+        assert_eq!(
+            SupervisorGuestExternal.number(),
+            Interrupt::MAX_INTERRUPT_NUMBER
+        )
     }
 
     #[test]
@@ -273,7 +298,7 @@ mod test {
         assert_eq!(Exception::from_number(7), Ok(StoreFault));
         assert_eq!(Exception::from_number(8), Ok(UserEnvCall));
         assert_eq!(Exception::from_number(9), Ok(SupervisorEnvCall));
-        assert_eq!(Exception::from_number(10), Err(Error::InvalidVariant(10)));
+        assert_eq!(Exception::from_number(10), Ok(GuestSupervisorEnvCall));
         assert_eq!(Exception::from_number(11), Err(Error::InvalidVariant(11)));
         assert_eq!(Exception::from_number(12), Ok(InstructionPageFault));
         assert_eq!(Exception::from_number(13), Ok(LoadPageFault));
