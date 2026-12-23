@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - Preserve all MXLEN bits of `marchid` and `mimpid` on RV64.
+- Keep the `GVA` and `MPV` bits of `mstatush` on RV32.
 
 ## v0.16.1 - 2026-05-29
 
