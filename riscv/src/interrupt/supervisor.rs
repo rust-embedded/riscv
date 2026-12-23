@@ -8,6 +8,7 @@ use crate::{
 /// Interrupt
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[non_exhaustive]
 #[repr(usize)]
 pub enum Interrupt {
     SupervisorSoft = 1,
@@ -49,6 +50,7 @@ unsafe impl CoreInterruptNumber for Interrupt {}
 /// Exception
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[non_exhaustive]
 #[repr(usize)]
 pub enum Exception {
     InstructionMisaligned = 0,
@@ -78,7 +80,7 @@ pub enum Exception {
 
 /// SAFETY: `Exception` represents the standard RISC-V exceptions
 unsafe impl ExceptionNumber for Exception {
-    const MAX_EXCEPTION_NUMBER: usize = Self::StorePageFault as usize;
+    const MAX_EXCEPTION_NUMBER: usize = Self::StoreGuestPageFault as usize;
 
     #[inline]
     fn number(self) -> usize {
@@ -305,6 +307,10 @@ mod test {
         assert_eq!(Exception::from_number(14), Err(Error::InvalidVariant(14)));
         assert_eq!(Exception::from_number(15), Ok(StorePageFault));
         assert_eq!(Exception::from_number(16), Err(Error::InvalidVariant(16)));
+        assert_eq!(Exception::from_number(20), Ok(InstructionGuestFault));
+        assert_eq!(Exception::from_number(21), Ok(LoadGuestFault));
+        assert_eq!(Exception::from_number(22), Ok(VirtualInstructionGuest));
+        assert_eq!(Exception::from_number(23), Ok(StoreGuestPageFault));
 
         assert_eq!(InstructionMisaligned.number(), 0);
         assert_eq!(InstructionFault.number(), 1);
@@ -320,6 +326,9 @@ mod test {
         assert_eq!(LoadPageFault.number(), 13);
         assert_eq!(StorePageFault.number(), 15);
 
-        assert_eq!(StorePageFault.number(), Exception::MAX_EXCEPTION_NUMBER)
+        assert_eq!(
+            StoreGuestPageFault.number(),
+            Exception::MAX_EXCEPTION_NUMBER
+        )
     }
 }
