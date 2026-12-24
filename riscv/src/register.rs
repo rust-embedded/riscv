@@ -143,6 +143,7 @@ pub mod stimecmph;
 pub mod vsiselect;
 
 // Hypervisor Trap Setup
+pub mod hcounteren;
 pub mod hstatus;
 
 // Entropy source
